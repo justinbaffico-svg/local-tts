@@ -1,0 +1,3 @@
+import LocalTTSUI
+
+LocalTTSApplication.run()
