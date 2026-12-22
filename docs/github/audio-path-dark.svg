@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232" fill="none" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>On-device audio path</title>
+  <desc>Text from the editor or inbox goes to Piper. The player changes speed before sending audio to the default Mac output.</desc>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="170" y1="0" x2="1020" y2="0">
+      <stop stop-color="#38bdf8"/>
+      <stop offset=".5" stop-color="#9298ff"/>
+      <stop offset="1" stop-color="#cf93ff"/>
+    </linearGradient>
+    <radialGradient id="ice" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(0 0) scale(480 370)">
+      <stop stop-color="#38bdf8" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amethyst" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1200 240) scale(510 325)">
+      <stop stop-color="#a855f7" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="232" rx="28" fill="#070a14"/>
+  <rect width="1200" height="232" rx="28" fill="url(#ice)"/>
+  <rect width="1200" height="232" rx="28" fill="url(#amethyst)"/>
+  <rect x="1" y="1" width="1198" height="230" rx="27" stroke="#ffffff" stroke-opacity=".11" stroke-width="2"/>
+  <g text-anchor="middle">
+  <g transform="translate(150 73)">
+    <circle r="49" fill="#38bdf8" fill-opacity=".09" stroke="#38bdf8" stroke-width="1.6" stroke-opacity=".34"/>
+    <circle r="47" stroke="url(#glass)" stroke-width="2"/>
+    <g color="#38bdf8" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-30" y="-25" width="60" height="50" rx="9"/>
+      <path d="M-17 -11H17 M-17 0H4 M-17 11H12"/>
+      <rect x="-21" y="-6" width="31" height="12" rx="4" fill="currentColor" opacity=".23" stroke="none"/>
+    </g>
+    <text y="91" fill="#eef2ff" font-size="31" font-weight="600">Text</text>
+    <text y="125" fill="#b2c4e1" font-size="24">Editor or inbox</text>
+  </g>
+  <path d="M224 73h152m-12 -10 12 10-12 10" stroke="url(#flow)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(450 73)">
+    <circle r="49" fill="#818cf8" fill-opacity=".09" stroke="#818cf8" stroke-width="1.6" stroke-opacity=".34"/>
+    <circle r="47" stroke="url(#glass)" stroke-width="2"/>
+    <g color="#818cf8" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-26 -6V6 M-13 -19V19 M0 -28V28 M13 -15V15 M26 -5V5" stroke-width="7"/>
+    </g>
+    <text y="91" fill="#eef2ff" font-size="31" font-weight="600">Piper</text>
+    <text y="125" fill="#b2c4e1" font-size="24">Local voice</text>
+  </g>
+  <path d="M524 73h152m-12 -10 12 10-12 10" stroke="url(#flow)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(750 73)">
+    <circle r="49" fill="#ac94ff" fill-opacity=".09" stroke="#ac94ff" stroke-width="1.6" stroke-opacity=".34"/>
+    <circle r="47" stroke="url(#glass)" stroke-width="2"/>
+    <g color="#ac94ff" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-23 20A30 30 0 1 1 23 20 M-20 0h3 M-14 -14l2 2 M0 -20v3 M20 0h-3 M0 0l13 -13"/>
+      <circle r="4" fill="currentColor"/>
+    </g>
+    <text y="91" fill="#eef2ff" font-size="31" font-weight="600">Live speed</text>
+    <text y="125" fill="#b2c4e1" font-size="24">0.50× to 2.00×</text>
+  </g>
+  <path d="M824 73h152m-12 -10 12 10-12 10" stroke="url(#flow)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(1050 73)">
+    <circle r="49" fill="#cf93ff" fill-opacity=".09" stroke="#cf93ff" stroke-width="1.6" stroke-opacity=".34"/>
+    <circle r="47" stroke="url(#glass)" stroke-width="2"/>
+    <g color="#cf93ff" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-28 8V0a28 28 0 0 1 56 0V8"/>
+      <rect x="-28" y="0" width="14" height="25" rx="6"/>
+      <rect x="14" y="0" width="14" height="25" rx="6"/>
+    </g>
+    <text y="91" fill="#eef2ff" font-size="31" font-weight="600">Audio out</text>
+    <text y="125" fill="#b2c4e1" font-size="24">Mac default</text>
+  </g>
+  </g>
+</svg>

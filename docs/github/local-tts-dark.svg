@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="224" viewBox="0 0 1200 224" fill="none" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Local TTS</title>
+  <desc>The five-bar Local TTS mark and a speech waveform. For macOS 14 and later on Apple Silicon.</desc>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8"/>
+      <stop offset="0.52" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="12" y1="8" x2="52" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+      <linearGradient id="spectrum" x1="525" y1="0" x2="1160" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#38bdf8"/>
+      <stop offset=".60" stop-color="#9298ff"/>
+      <stop offset=".90" stop-color="#cf93ff"/>
+      <stop offset="1" stop-color="#cf93ff" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(175 -50) scale(500 270)">
+      <stop stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="iris" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(795 235) scale(435 228)">
+      <stop stop-color="#6366f1" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orchid" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1100 -8) scale(310 240)">
+      <stop stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="window"><rect width="1200" height="224" rx="30"/></clipPath>
+  </defs>
+  <g clip-path="url(#window)">
+    <rect width="1200" height="224" fill="#070a14"/>
+    <rect width="1200" height="224" fill="url(#sky)"/>
+    <rect width="1200" height="224" fill="url(#iris)"/>
+    <rect width="1200" height="224" fill="url(#orchid)"/>
+    <g transform="translate(140 0) scale(.89 1)">
+    <g stroke="url(#spectrum)" stroke-width="1.4">
+    <path d="M515 112C632 112 633 196 712 147 814 85 824 -12 918 58 1017 132 1029 237 1107 172 1149 136 1171 80 1236 80" opacity="0.65"/>
+    <path d="M515 112C632 112 633 190.75 712 144.812 814 86.6875 824 -4.25 918 61.375 1017 130.75 1029 229.188 1107 168.25 1149 134.5 1171 82 1236 82" opacity="0.19"/>
+    <path d="M515 112C632 112 633 185.5 712 142.625 814 88.375 824 3.5 918 64.75 1017 129.5 1029 221.375 1107 164.5 1149 133 1171 84 1236 84" opacity="0.19"/>
+    <path d="M515 112C632 112 633 180.25 712 140.438 814 90.0625 824 11.25 918 68.125 1017 128.25 1029 213.562 1107 160.75 1149 131.5 1171 86 1236 86" opacity="0.19"/>
+    <path d="M515 112C632 112 633 175 712 138.25 814 91.75 824 19 918 71.5 1017 127 1029 205.75 1107 157 1149 130 1171 88 1236 88" opacity="0.19"/>
+    <path d="M515 112C632 112 633 169.75 712 136.062 814 93.4375 824 26.75 918 74.875 1017 125.75 1029 197.938 1107 153.25 1149 128.5 1171 90 1236 90" opacity="0.19"/>
+    <path d="M515 112C632 112 633 164.5 712 133.875 814 95.125 824 34.5 918 78.25 1017 124.5 1029 190.125 1107 149.5 1149 127 1171 92 1236 92" opacity="0.19"/>
+    <path d="M515 112C632 112 633 159.25 712 131.688 814 96.8125 824 42.25 918 81.625 1017 123.25 1029 182.312 1107 145.75 1149 125.5 1171 94 1236 94" opacity="0.19"/>
+    <path d="M515 112C632 112 633 154 712 129.5 814 98.5 824 50 918 85 1017 122 1029 174.5 1107 142 1149 124 1171 96 1236 96" opacity="0.19"/>
+    <path d="M515 112C632 112 633 148.75 712 127.312 814 100.188 824 57.75 918 88.375 1017 120.75 1029 166.688 1107 138.25 1149 122.5 1171 98 1236 98" opacity="0.19"/>
+    <path d="M515 112C632 112 633 143.5 712 125.125 814 101.875 824 65.5 918 91.75 1017 119.5 1029 158.875 1107 134.5 1149 121 1171 100 1236 100" opacity="0.19"/>
+    <path d="M515 112C632 112 633 138.25 712 122.938 814 103.562 824 73.25 918 95.125 1017 118.25 1029 151.062 1107 130.75 1149 119.5 1171 102 1236 102" opacity="0.19"/>
+    <path d="M515 112C632 112 633 133 712 120.75 814 105.25 824 81 918 98.5 1017 117 1029 143.25 1107 127 1149 118 1171 104 1236 104" opacity="0.19"/>
+    <path d="M515 112C632 112 633 127.75 712 118.562 814 106.938 824 88.75 918 101.875 1017 115.75 1029 135.438 1107 123.25 1149 116.5 1171 106 1236 106" opacity="0.19"/>
+    <path d="M515 112C632 112 633 122.5 712 116.375 814 108.625 824 96.5 918 105.25 1017 114.5 1029 127.625 1107 119.5 1149 115 1171 108 1236 108" opacity="0.19"/>
+    <path d="M515 112C632 112 633 117.25 712 114.188 814 110.312 824 104.25 918 108.625 1017 113.25 1029 119.812 1107 115.75 1149 113.5 1171 110 1236 110" opacity="0.19"/>
+    <path d="M515 112C632 112 633 112 712 112 814 112 824 112 918 112 1017 112 1029 112 1107 112 1149 112 1171 112 1236 112" opacity="0.19"/>
+    <path d="M515 112C632 112 633 106.75 712 109.812 814 113.688 824 119.75 918 115.375 1017 110.75 1029 104.188 1107 108.25 1149 110.5 1171 114 1236 114" opacity="0.19"/>
+    <path d="M515 112C632 112 633 101.5 712 107.625 814 115.375 824 127.5 918 118.75 1017 109.5 1029 96.375 1107 104.5 1149 109 1171 116 1236 116" opacity="0.19"/>
+    <path d="M515 112C632 112 633 96.25 712 105.438 814 117.062 824 135.25 918 122.125 1017 108.25 1029 88.5625 1107 100.75 1149 107.5 1171 118 1236 118" opacity="0.19"/>
+    <path d="M515 112C632 112 633 91 712 103.25 814 118.75 824 143 918 125.5 1017 107 1029 80.75 1107 97 1149 106 1171 120 1236 120" opacity="0.19"/>
+    <path d="M515 112C632 112 633 85.75 712 101.062 814 120.438 824 150.75 918 128.875 1017 105.75 1029 72.9375 1107 93.25 1149 104.5 1171 122 1236 122" opacity="0.19"/>
+    <path d="M515 112C632 112 633 80.5 712 98.875 814 122.125 824 158.5 918 132.25 1017 104.5 1029 65.125 1107 89.5 1149 103 1171 124 1236 124" opacity="0.19"/>
+    <path d="M515 112C632 112 633 75.25 712 96.6875 814 123.812 824 166.25 918 135.625 1017 103.25 1029 57.3125 1107 85.75 1149 101.5 1171 126 1236 126" opacity="0.19"/>
+    <path d="M515 112C632 112 633 70 712 94.5 814 125.5 824 174 918 139 1017 102 1029 49.5 1107 82 1149 100 1171 128 1236 128" opacity="0.19"/>
+    <path d="M515 112C632 112 633 64.75 712 92.3125 814 127.188 824 181.75 918 142.375 1017 100.75 1029 41.6875 1107 78.25 1149 98.5 1171 130 1236 130" opacity="0.19"/>
+    <path d="M515 112C632 112 633 59.5 712 90.125 814 128.875 824 189.5 918 145.75 1017 99.5 1029 33.875 1107 74.5 1149 97 1171 132 1236 132" opacity="0.19"/>
+    <path d="M515 112C632 112 633 54.25 712 87.9375 814 130.562 824 197.25 918 149.125 1017 98.25 1029 26.0625 1107 70.75 1149 95.5 1171 134 1236 134" opacity="0.19"/>
+    <path d="M515 112C632 112 633 49 712 85.75 814 132.25 824 205 918 152.5 1017 97 1029 18.25 1107 67 1149 94 1171 136 1236 136" opacity="0.19"/>
+    <path d="M515 112C632 112 633 43.75 712 83.5625 814 133.938 824 212.75 918 155.875 1017 95.75 1029 10.4375 1107 63.25 1149 92.5 1171 138 1236 138" opacity="0.19"/>
+    <path d="M515 112C632 112 633 38.5 712 81.375 814 135.625 824 220.5 918 159.25 1017 94.5 1029 2.625 1107 59.5 1149 91 1171 140 1236 140" opacity="0.19"/>
+    <path d="M515 112C632 112 633 33.25 712 79.1875 814 137.312 824 228.25 918 162.625 1017 93.25 1029 -5.1875 1107 55.75 1149 89.5 1171 142 1236 142" opacity="0.19"/>
+    <path d="M515 112C632 112 633 28 712 77 814 139 824 236 918 166 1017 92 1029 -13 1107 52 1149 88 1171 144 1236 144" opacity="0.65"/>
+    </g>
+    <path d="M583 109v6 M594 109v6 M605 108v8 M616 105v14 M627 106v12 M638 108v8 M649 106v12 M660 101v22 M671 94v36 M682 84.5v55 M693 95v34 M704 99v26 M715 91v42 M726 103v18 M737 107v10 M748 108v8 M759 106v12 M770 103v18 M781 106v12 M792 100v24 M803 95v34 M814 80v64 M825 88v48 M836 70v84 M847 54v116 M858 72v80 M869 60v104 M880 38v148 M891 63v98 M902 81v62 M913 69v86 M924 88v48 M935 98.5v27 M946 102v20 M957 106v12 M968 107v10 M979 103v18 M990 106v12 M1001 103.5v17 M1012 96.5v31 M1023 86.5v51 M1034 74v76 M1045 89.5v45 M1056 80.5v63 M1067 96v32 M1078 100.5v23 M1089 105v14 M1100 107v10 M1111 106v12 M1122 109v6 M1133 109v6" stroke="url(#spectrum)" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <rect x="1" y="1" width="1198" height="222" rx="29" stroke="#ffffff" stroke-opacity=".11" stroke-width="2"/>
+  </g>
+  <g transform="translate(43 40) scale(2.25)">
+    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#bg)"/>
+  <rect x="5" y="5" width="54" height="54" rx="15" stroke="url(#shine)" stroke-width="1.5"/>
+  <rect x="16" y="27" width="4.5" height="10" rx="2.25" fill="#ffffff" fill-opacity="0.88"/>
+  <rect x="23.5" y="20" width="4.5" height="24" rx="2.25" fill="#ffffff"/>
+  <rect x="31" y="15" width="4.5" height="34" rx="2.25" fill="#ffffff"/>
+  <rect x="38.5" y="22" width="4.5" height="20" rx="2.25" fill="#ffffff" fill-opacity="0.95"/>
+  <rect x="46" y="28" width="4.5" height="8" rx="2.25" fill="#ffffff" fill-opacity="0.85"/>
+  </g>
+  <text x="212" y="120" font-size="76" font-weight="700" letter-spacing="-3.2" fill="#eef2ff">Local TTS</text>
+  <text x="216" y="165" font-size="25" font-weight="500" fill="#b2c4e1">macOS 14+  &#160;·&#160;  Apple Silicon</text>
+</svg>
