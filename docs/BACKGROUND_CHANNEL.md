@@ -1,6 +1,8 @@
 # Future Background Input Channel (Design Exploration)
 
-> **Scope note:** This is **not** implemented in V1. It documents deliberate-push options so an agent such as Skydive can send brief text updates to `Local TTS` **without switching apps** and **without reading the screen, OCR, or Accessibility scraping of other apps**.
+> **Status note (v2):** Option 1 below (kernel-watched `0700` inbox directory via `kqueue`) is now **implemented** in LocalTTS v2 (`BackgroundInboxChannel` + `local-tts-cli`, disabled by default, routing to `PlaybackCoordinator.speakExternal`). This document is kept as the original v1 design rationale.
+
+> **Original v1 scope note:** This is **not** implemented in V1. It documents deliberate-push options so an agent such as Skydive can send brief text updates to `Local TTS` **without switching apps** and **without reading the screen, OCR, or Accessibility scraping of other apps**.
 
 ## Privacy & UX Design Principles
 

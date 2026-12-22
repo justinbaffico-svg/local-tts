@@ -3,6 +3,7 @@ models/
 build/
 .build/
 .swiftpm/
+.wrangler/
 .DS_Store
 *.wav
 benchmark-results/

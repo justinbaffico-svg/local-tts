@@ -91,6 +91,35 @@ final class AppUIWorkflowTests: XCTestCase {
         XCTAssertFalse(controller.playButton.isEnabled)
     }
 
+    func testCoordinatorInitDrivesTheExactInjectedCoordinator() async throws {
+        _ = NSApplication.shared
+        let suite = "LocalTTS.Workflow.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        let coordinator = PlaybackCoordinator(registry: EngineRegistry(), userDefaults: defaults)
+        let controller = MainWindowController(coordinator: coordinator)
+        defer {
+            coordinator.shutdown()
+            controller.services.shutdown()
+            controller.window?.close()
+            defaults.removePersistentDomain(forName: suite)
+        }
+        XCTAssertTrue(controller.coordinator === coordinator, "legacy init must keep the injected coordinator")
+        XCTAssertFalse(controller.services.coordinator === coordinator, "the wrapper services own a separate coordinator")
+        XCTAssertFalse(controller.services.settings.backgroundInputEnabled, "wrapper never inherits real preferences")
+        XCTAssertFalse(controller.services.isInboxActive)
+
+        let services = LocalTTSServices(
+            userDefaults: defaults, modelsDirectories: [FileManager.default.temporaryDirectory
+                .appendingPathComponent("LocalTTS-empty-\(UUID().uuidString)", isDirectory: true)],
+            transport: OfflineUITransport(), includeDevWorkspaceFallback: false, playsBloopAudio: false)
+        let modern = MainWindowController(services: services)
+        defer {
+            services.shutdown()
+            modern.window?.close()
+        }
+        XCTAssertTrue(modern.coordinator === services.coordinator)
+    }
+
     func testResigningActiveDoesNotInterruptSpeech() async throws {
         let controller = try makeController(livePiper: true)
         controller.textView.string = "Testing background playback."

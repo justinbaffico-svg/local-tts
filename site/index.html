@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local TTS — Give Skydive &amp; AI Agents a Voice on macOS</title>
+  <meta name="description" content="A lightweight, 100% offline macOS text-to-speech app built to give Skydive and computer-use agents a voice in your earbuds without touching the microphone.">
+  <meta property="og:title" content="Local TTS — Give Skydive &amp; AI Agents a Voice on macOS">
+  <meta property="og:description" content="100% offline native macOS TTS for Apple Silicon. Output-only audio, live speed, opt-in agent inbox CLI, and zero screen monitoring.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://localtts.baffico.me/">
+  <meta property="og:image" content="https://localtts.baffico.me/assets/ui-overview.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('baffico-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          return;
+        }
+      } catch (e) {}
+      var match = document.cookie.match(/(?:^|;\s*)baffico_theme=(dark|light)(?:;|$)/);
+      document.documentElement.dataset.theme = match ? match[1] : 'dark';
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb--one"></div>
+    <div class="orb orb--two"></div>
+    <div class="orb orb--three"></div>
+  </div>
+
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="#top">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>Local TTS</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#agents">Built for Agents</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#voices">Voices</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#setup">Setup</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-sm btn-hide-sm" href="https://baffico.me/projects/local-tts/">Portfolio ↗</a>
+        <a class="btn btn-sm btn-hide-sm" href="https://github.com/justinbaffico-svg/local-tts">GitHub ↗</a>
+        <a class="btn btn-sm btn-primary" href="https://github.com/justinbaffico-svg/local-tts/releases/latest/download/LocalTTS-0.2.0-macOS-arm64.dmg">Download .dmg</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to light theme">☀</button>
+      </div>
+    </header>
+  </div>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>Built for Skydive &amp; Computer-Use Agents · 100% Offline</span>
+          <h1>Give your agents a <span class="gradient-text">voice in your earbuds.</span></h1>
+          <p class="hero-lead">
+            Step away from your Mac while Skydive or any computer-use agent keeps working. Local TTS speaks concise updates straight to your AirPods — through a crisp, agent-friendly AppKit window or an opt-in local inbox CLI — while staying strictly output-only so your agent never loses the microphone.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/justinbaffico-svg/local-tts/releases/latest/download/LocalTTS-0.2.0-macOS-arm64.dmg">
+              Download v0.2.0 (.dmg) · 1.5 MB
+            </a>
+            <a class="btn" href="https://github.com/justinbaffico-svg/local-tts">View Source on GitHub ↗</a>
+            <a class="btn" href="https://baffico.me/projects/local-tts/">Case Study on baffico.me</a>
+          </div>
+          <p class="hero-meta">
+            macOS 14+ · Apple Silicon (arm64) · No bundled voice models · MIT app + external Piper CLI (GPL-3.0)
+          </p>
+        </div>
+
+        <aside class="console glass" aria-label="Agent workflow examples">
+          <div class="console-head">
+            <div class="console-title">
+              <span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>Agent Speech Console</span>
+            </div>
+            <span class="console-badge">Offline · No Mic</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Agent integration modes">
+            <button class="tab-btn" role="tab" type="button" id="tab-gui" aria-controls="panel-gui" aria-selected="true">Skydive GUI</button>
+            <button class="tab-btn" role="tab" type="button" id="tab-cli" aria-controls="panel-cli" aria-selected="false">Inbox CLI</button>
+            <button class="tab-btn" role="tab" type="button" id="tab-bloop" aria-controls="panel-bloop" aria-selected="false">Thinking Bloop</button>
+          </div>
+
+          <div class="console-panel" id="panel-gui" role="tabpanel" aria-labelledby="tab-gui">
+            <p class="console-note">Zero setup required. Any computer-use agent can activate the window, paste, play, and switch back without cutting off audio:</p>
+            <div class="code-row">
+              <pre class="code">1. Focus Local TTS   → editor auto-focuses
+2. Select &amp; paste    → ⌘A, ⌘V  (RTF stripped)
+3. Start speaking    → ⌘↩  (or click playButton)
+4. Switch back       → playback keeps running
+5. Stop / clear      → ⌘. or ⌘K</pre>
+            </div>
+          </div>
+
+          <div class="console-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli" hidden>
+            <p class="console-note">Enable the opt-in <code>0700</code> kqueue inbox in Settings to speak without switching apps. Zero OCR, zero polling, zero open ports:</p>
+            <div class="code-row">
+              <pre class="code">local-tts-cli speak "Blender render finished." \
+  --speed 1.25 --queue
+
+echo "All 104 tests passed." | \
+  local-tts-cli speak --stdin --interrupt</pre>
+              <button class="copy-btn" type="button" data-copy='local-tts-cli speak "Blender render finished." --speed 1.25 --queue'>Copy</button>
+            </div>
+          </div>
+
+          <div class="console-panel" id="panel-bloop" role="tabpanel" aria-labelledby="tab-bloop" hidden>
+            <p class="console-note">Silent by default. Emits a soft, click-free 95 ms cue only on an affirmative signal — and stops synchronously before speech begins:</p>
+            <div class="code-row">
+              <pre class="code"># Signal active agent work
+local-tts-cli status thinking
+
+# Silence immediately (or auto-stops on speak)
+local-tts-cli status clear</pre>
+              <button class="copy-btn" type="button" data-copy="local-tts-cli status thinking">Copy</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Built for Agents -->
+    <section id="agents" class="section">
+      <div class="sec-head">
+        <p class="sec-eyebrow">Built for Agents</p>
+        <h2>Designed around how Skydive actually works</h2>
+        <p>Most TTS utilities expect a human babysitting a browser tab. Local TTS is a lean native macOS window built for fast handoffs between you and your computer-use or coding agents.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card glass">
+          <div class="card-icon" aria-hidden="true">⌘</div>
+          <h3>Skydive &amp; Computer-Use Ready</h3>
+          <p>Every interactive control ships with explicit VoiceOver labels and stable accessibility identifiers so agents never guess coordinates.</p>
+          <ul>
+            <li>Auto-focused plain-text editor strips RTF on paste</li>
+            <li>Dismissible Quick Guide banner (<code>⇧⌘?</code>) teaches the window</li>
+            <li>App Nap disabled only while speaking, released on Stop</li>
+          </ul>
+        </article>
+
+        <article class="card glass">
+          <div class="card-icon" aria-hidden="true">↳</div>
+          <h3>Opt-In Deliberate Inbox &amp; CLI</h3>
+          <p>Off by default. Turn it on when you want scripts or agents to push updates without stealing window focus.</p>
+          <ul>
+            <li>Kernel <code>kqueue</code> watch on a private <code>0700</code> folder (0% idle polling)</li>
+            <li>Descriptor-anchored <code>O_NOFOLLOW</code> reads, 2 MiB limit, FIFO queue</li>
+            <li>No OCR, no screen capture, no clipboard polling, no network ports</li>
+          </ul>
+        </article>
+
+        <article class="card glass">
+          <div class="card-icon" aria-hidden="true">◉</div>
+          <h3>Microphone Coexistence First</h3>
+          <p>Voice agents keep listening while Local TTS speaks. Audio routing is strictly output-only from top to bottom.</p>
+          <ul>
+            <li>Zero <code>inputNode</code> or mic entitlements in Core, UI, or plist</li>
+            <li><code>AVAudioEngine</code> torn down whenever idle or stopped</li>
+            <li>Output-change auto-recovery with 200 ms debounce &amp; opt-out</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="pill-strip" aria-label="Core engineering guarantees">
+        <span class="stat-pill"><strong>Live speed:</strong> 0.50×–2.00× via AVAudioUnitTimePitch</span>
+        <span class="stat-pill"><strong>Reading highlight:</strong> exact UTF-16 ranges</span>
+        <span class="stat-pill"><strong>Long text:</strong> 3-segment bounded lookahead</span>
+        <span class="stat-pill"><strong>Offline guard:</strong> verified with sandbox-exec (deny network*)</span>
+        <span class="stat-pill"><strong>Replaceable engine:</strong> Kokoro placeholder ready</span>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots" class="section">
+      <div class="sec-head">
+        <p class="sec-eyebrow">Native AppKit</p>
+        <h2>Crisp, zero-bloat macOS interface</h2>
+        <p>Click any tab to inspect real native captures of the main window, curated offline catalog, Hugging Face inspector, and agent inbox settings. Click the preview to zoom.</p>
+      </div>
+
+      <div class="showcase glass">
+        <div class="shot-tabs" role="tablist" aria-label="App screenshots">
+          <button class="shot-tab" type="button" role="tab" data-shot="0" aria-selected="true">Main Window</button>
+          <button class="shot-tab" type="button" role="tab" data-shot="1" aria-selected="false">Curated Voices</button>
+          <button class="shot-tab" type="button" role="tab" data-shot="2" aria-selected="false">Hugging Face Link</button>
+          <button class="shot-tab" type="button" role="tab" data-shot="3" aria-selected="false">Agent Settings</button>
+        </div>
+        <div class="shot-frame" id="shot-frame" role="button" tabindex="0" aria-label="Open screenshot full size">
+          <img id="shot-image" src="assets/ui-overview.jpg" alt="Local TTS main macOS window speaking a Skydive Blender render update at 1.25x speed with active reading-position highlight" width="1440" height="900">
+        </div>
+        <div class="shot-caption">
+          <span id="shot-caption-text">Main Window — Skydive pastes or types a quick update, plays over AirPods Pro, highlights the spoken sentence, and adjusts speed live.</span>
+          <span class="metric-sub">1440×900 · Native Dark Mode</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voices & HF Discovery -->
+    <section id="voices" class="section">
+      <div class="sec-head">
+        <p class="sec-eyebrow">No-Model Architecture</p>
+        <h2>Transparent voice sourcing, zero bundled weights</h2>
+        <p><code>LocalTTS.app</code> is only 1.5 MB because it bundles zero voice models. Users review each voice's source, license, and fine-tune lineage first, then store models outside the app bundle at <code>~/Library/Application Support/LocalTTS/models/piper/</code>.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="card glass">
+          <h3>Curated Catalog &amp; Safe Link Inspector</h3>
+          <p>Browse 10 commercially-documented English Piper voices offline (pinned to upstream commit <code>496a42ec</code>), pick from pre-populated presets, or paste any <code>huggingface.co</code> link to inspect compatibility before downloading.</p>
+          <ul>
+            <li>Acknowledgment gate before user-initiated downloads</li>
+            <li>Never fetches <code>.onnx</code> weights or runs downloaded code while inspecting</li>
+            <li>Rejects non-Piper repos, ambiguous folders, and off-origin redirects</li>
+            <li>Manual fallback with link-in-place, atomic copy import, and diagnostics</li>
+          </ul>
+        </article>
+
+        <article class="card glass">
+          <h3>Find Compatible Piper Voices</h3>
+          <p>Open these directly in your browser or use the matching buttons inside <strong>Voices &amp; Models</strong> (<code>⇧⌘V</code>). Always review each model's license and lineage before downloading.</p>
+          <div class="link-list">
+            <a class="link-tile" href="https://huggingface.co/rhasspy/piper-voices/tree/main/en">
+              <div>
+                <strong>English Piper Voices</strong>
+                <span>huggingface.co/rhasspy/piper-voices/tree/main/en</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="link-tile" href="https://huggingface.co/rhasspy/piper-voices/tree/main">
+              <div>
+                <strong>All Piper Languages</strong>
+                <span>huggingface.co/rhasspy/piper-voices/tree/main</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="link-tile" href="https://huggingface.co/models?search=piper">
+              <div>
+                <strong>Search Hugging Face for Piper</strong>
+                <span>huggingface.co/models?search=piper</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Benchmarks -->
+    <section id="benchmarks" class="section">
+      <div class="sec-head">
+        <p class="sec-eyebrow">Measured on Apple M4 Max</p>
+        <h2>Light enough to live alongside Blender &amp; Premiere</h2>
+        <p>Actual measurements captured on Apple M4 Max (48 GiB RAM, macOS 27.3). Idle metrics and RTF reflect the v1 AirPods Pro baseline; test counts and stop/reap timings reflect the latest v0.2.0 E2E run.</p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric glass">
+          <div class="metric-val">0.0%</div>
+          <div class="metric-label">Idle CPU</div>
+          <div class="metric-sub">v1 baseline · 5 samples · 0 children</div>
+        </div>
+        <div class="metric glass">
+          <div class="metric-val">21 MB</div>
+          <div class="metric-label">Idle Physical Footprint</div>
+          <div class="metric-sub">v1 baseline · 0 open network sockets</div>
+        </div>
+        <div class="metric glass">
+          <div class="metric-val">47 ms</div>
+          <div class="metric-label">Audio Stop Latency</div>
+          <div class="metric-sub">v0.2.0 E2E · 69 ms Piper reap</div>
+        </div>
+        <div class="metric glass">
+          <div class="metric-val">104/104</div>
+          <div class="metric-label">Swift Tests Passing</div>
+          <div class="metric-sub">v0.2.0 · 0 warnings · 0 skipped</div>
+        </div>
+      </div>
+
+      <div class="callout glass">
+        <strong>Tested vs. untested honesty:</strong> Verified locally on M4 Max with synthetic 4K30 <code>libx264</code> + 4 GiB RAM pressure (v1 baseline: <code>0.022–0.161 RTF</code>, <code>~525–645 ms</code> TTFA, transient Piper burst <code>~769–1,102% CPU</code> / <code>225–390 MiB RSS</code>), kernel <code>sandbox-exec (deny network*)</code> offline synthesis, and active mic tap coexistence (AirPods Pro in v1, MacBook Pro Mic/Speakers in v2). Live Blender GPU renders, Adobe Premiere Pro live audio I/O, Bluetooth HFP/SCO call mode, and v2 load re-benchmarks have <strong>not</strong> yet been tested.
+      </div>
+    </section>
+
+    <!-- Setup -->
+    <section id="setup" class="section">
+      <div class="sec-head">
+        <p class="sec-eyebrow">Quick Start</p>
+        <h2>Up and speaking in three steps</h2>
+        <p>Keep the app lean, keep the Python engine out-of-process, and keep voice models where you can inspect or remove them anytime.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step glass">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Download &amp; install Local TTS (.dmg)</h3>
+            <p>Drag <code>LocalTTS.app</code> into <strong>Applications</strong>. Because v0.2.0 is ad-hoc signed rather than Apple Developer notarized, Right-click → <strong>Open</strong> → <strong>Open</strong> on first launch, or clear quarantine:</p>
+            <div class="code-row">
+              <pre class="code">xattr -cr /Applications/LocalTTS.app</pre>
+              <button class="copy-btn" type="button" data-copy="xattr -cr /Applications/LocalTTS.app">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step glass">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Install the external offline Piper CLI (GPL-3.0)</h3>
+            <p>Local TTS invokes <code>piper-tts==1.9.2</code> out-of-process over stdin/stdout pipes so zero Python/ONNX RAM stays resident when idle:</p>
+            <div class="code-row">
+              <pre class="code">python3 -m venv "$HOME/Library/Application Support/LocalTTS/venv"
+"$HOME/Library/Application Support/LocalTTS/venv/bin/pip" install piper-tts==1.9.2</pre>
+              <button class="copy-btn" type="button" data-copy='python3 -m venv "$HOME/Library/Application Support/LocalTTS/venv" && "$HOME/Library/Application Support/LocalTTS/venv/bin/pip" install piper-tts==1.9.2'>Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step glass">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Add a voice model &amp; optionally install the CLI</h3>
+            <p>Launch Local TTS, review the separate-model notice, and press <strong>⇧⌘V</strong> to download a curated voice, use a Hugging Face preset, or link an existing local model. Copy <code>local-tts-cli</code> from the DMG if you want the opt-in background inbox:</p>
+            <div class="code-row">
+              <pre class="code">local-tts-cli speak "Ready when you are." --speed 1.15 --queue</pre>
+              <button class="copy-btn" type="button" data-copy='local-tts-cli speak "Ready when you are." --speed 1.15 --queue'>Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer glass">
+      <div>
+        <strong>Local TTS v0.2.0</strong> · App license: MIT · External Piper engine: GPL-3.0-or-later · Voice models: separate upstream terms (<a href="https://github.com/justinbaffico-svg/local-tts/blob/main/LICENSES.md" style="text-decoration:underline;">LICENSES.md</a>).
+      </div>
+      <div class="footer-links">
+        <a href="https://baffico.me/">baffico.me ↗</a>
+        <a href="https://baffico.me/projects/local-tts/">Portfolio Page ↗</a>
+        <a href="https://github.com/justinbaffico-svg/local-tts">GitHub ↗</a>
+        <a href="https://github.com/justinbaffico-svg/local-tts/releases/latest">Releases ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full-size screenshot preview">
+    <div class="lightbox-inner">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">×</button>
+      <img id="lightbox-image" src="assets/ui-overview.jpg" alt="">
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

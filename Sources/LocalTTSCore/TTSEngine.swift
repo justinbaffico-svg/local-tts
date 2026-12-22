@@ -54,8 +54,45 @@ public struct SynthesisRequest: Sendable {
         self.sentenceSilence = sentenceSilence
     }
 
-    static func clampSpeed(_ speed: Double) -> Double {
+    public static func clampSpeed(_ speed: Double) -> Double {
         speed.isNaN ? 1 : min(max(speed, 0.5), 2)
+    }
+}
+
+public struct SpeechSegment: Sendable, Equatable, Identifiable {
+    public let id: Int
+    public let text: String
+    public let utf16Range: NSRange
+
+    public init(id: Int, text: String, utf16Range: NSRange) {
+        self.id = id
+        self.text = text
+        self.utf16Range = utf16Range
+    }
+}
+
+public enum ErrorRecoveryAction: String, Sendable, Equatable {
+    case openVoices
+    case openModelSetup
+    case openSettings
+    case retryPlayback
+    case reloadVoices
+}
+
+public struct ActionableError: Sendable, Equatable {
+    public let title: String
+    public let message: String
+    public let recoverySuggestion: String
+    public let actionTitle: String?
+    public let action: ErrorRecoveryAction?
+
+    public init(title: String, message: String, recoverySuggestion: String,
+                actionTitle: String? = nil, action: ErrorRecoveryAction? = nil) {
+        self.title = title
+        self.message = message
+        self.recoverySuggestion = recoverySuggestion
+        self.actionTitle = actionTitle
+        self.action = action
     }
 }
 

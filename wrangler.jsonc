@@ -1,0 +1,12 @@
+{
+  "name": "localtts",
+  "compatibility_date": "2026-12-20",
+  "routes": [
+    { "pattern": "localtts.baffico.me", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash"
+  }
+}

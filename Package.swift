@@ -9,6 +9,7 @@ let package = Package(
         .target(name: "LocalTTSUI", dependencies: ["LocalTTSCore"]),
         .executableTarget(name: "LocalTTSApp", dependencies: ["LocalTTSUI", "LocalTTSCore"]),
         .executableTarget(name: "LocalTTSBench", dependencies: ["LocalTTSCore"]),
+        .executableTarget(name: "LocalTTSCLI", dependencies: ["LocalTTSCore"]),
         .testTarget(name: "LocalTTSCoreTests", dependencies: ["LocalTTSCore", "LocalTTSUI"]),
     ]
 )

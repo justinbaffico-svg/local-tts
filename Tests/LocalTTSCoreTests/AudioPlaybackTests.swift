@@ -69,6 +69,7 @@ final class AudioPlaybackTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
         let coordinator = PlaybackCoordinator(registry: EngineRegistry(engines: [engine]), userDefaults: defaults)
+        coordinator.autoResumeOnOutputChange = false
         defer { coordinator.shutdown() }
         coordinator.speak(String(repeating: "Testing audio engine configuration change handling. ", count: 12))
         let waitStart = ContinuousClock.now

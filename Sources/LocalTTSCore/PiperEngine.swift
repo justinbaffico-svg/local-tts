@@ -1,3 +1,4 @@
+import CoreFoundation
 import Darwin
 import Foundation
 import os
@@ -5,11 +6,25 @@ import os
 public final class PiperEngine: TTSEngine {
     private let executableOverride: URL?
     private let modelsOverride: [URL]?
+    private let linkedModelURLsProvider: (@Sendable () -> [URL])?
+    private let customModelsDirectoryProvider: (@Sendable () -> URL?)?
+    private let includeDevWorkspaceFallback: Bool
+    private let includeLinkedModelsWhenOverridden: Bool
     private let activeRuns = OSAllocatedUnfairLock(initialState: [PiperRun]())
 
-    public init(piperExecutableURL: URL? = nil, modelsDirectories: [URL]? = nil) {
+    public init(
+        piperExecutableURL: URL? = nil, modelsDirectories: [URL]? = nil,
+        linkedModelURLsProvider: (@Sendable () -> [URL])? = nil,
+        customModelsDirectoryProvider: (@Sendable () -> URL?)? = nil,
+        includeDevWorkspaceFallback: Bool = true,
+        includeLinkedModelsWhenOverridden: Bool = false
+    ) {
         executableOverride = piperExecutableURL
         modelsOverride = modelsDirectories
+        self.linkedModelURLsProvider = linkedModelURLsProvider
+        self.customModelsDirectoryProvider = customModelsDirectoryProvider
+        self.includeDevWorkspaceFallback = includeDevWorkspaceFallback
+        self.includeLinkedModelsWhenOverridden = includeLinkedModelsWhenOverridden
     }
 
     public var descriptor: TTSEngineDescriptor {
@@ -20,11 +35,12 @@ public final class PiperEngine: TTSEngine {
     }
 
     public func resolveExecutableURL() -> URL? {
-        let candidates = executableOverride.map { [$0] } ?? Self.candidates(
-            environmentKey: "LOCAL_TTS_PIPER_BIN",
-            workspacePath: ".venv/bin/piper-tts",
-            supportPath: "venv/bin/piper-tts"
-        ) + [URL(fileURLWithPath: "/opt/homebrew/bin/piper-tts"), URL(fileURLWithPath: "/usr/local/bin/piper-tts")]
+        let candidates = executableOverride.map { [$0] }
+            ?? ([Self.environmentURL("LOCAL_TTS_PIPER_BIN")].compactMap { $0 }
+                + Self.workspaceCandidates(".venv/bin/piper-tts")
+                + [Self.supportDirectory.appendingPathComponent("venv/bin/piper-tts"),
+                   URL(fileURLWithPath: "/opt/homebrew/bin/piper-tts"),
+                   URL(fileURLWithPath: "/usr/local/bin/piper-tts")])
         return candidates.first { candidate in
             var isDirectory: ObjCBool = false
             let files = FileManager.default
@@ -33,36 +49,65 @@ public final class PiperEngine: TTSEngine {
         }
     }
 
+    public static func defaultManagedModelsDirectory() -> URL {
+        supportDirectory.appendingPathComponent("models/piper", isDirectory: true)
+    }
+
+    public func primaryWritableModelsDirectory() -> URL {
+        Self.environmentURL("LOCAL_TTS_MODELS_DIR")
+            ?? customModelsDirectoryProvider?() ?? Self.defaultManagedModelsDirectory()
+    }
+
+    public static func validateVoiceConfig(at configURL: URL) throws -> (sampleRate: Double, phonemeType: String) {
+        do {
+            let data = try LocalModelImporter.readBoundedRegularFile(
+                at: configURL, maxBytes: LocalModelImporter.maxConfigBytes, allowSymlink: true
+            )
+            return try LocalModelImporter.validateConfigData(data)
+        } catch let error as ModelImportError {
+            throw TTSEngineError.engineUnavailable("\(configURL.lastPathComponent): \(error.localizedDescription)")
+        }
+    }
+
     public func availableVoices() -> [TTSVoice] {
-        let directories = modelsOverride ?? Self.candidates(environmentKey: "LOCAL_TTS_MODELS_DIR",
-                                                            workspacePath: "models/piper", supportPath: "models/piper")
-        var voices: [String: TTSVoice] = [:]
-        for directory in directories {
-            let files = (try? FileManager.default.contentsOfDirectory(
+        var candidates: [(url: URL, isLinked: Bool)] = modelDirectories().flatMap { directory -> [(URL, Bool)] in
+            guard LocalModelImporter.isRealDirectoryNoFollow(directory),
+                  !LocalModelImporter.isInsideAppBundle(directory) else { return [] }
+            let items = (try? FileManager.default.contentsOfDirectory(
                 at: directory, includingPropertiesForKeys: nil, options: .skipsHiddenFiles
             )) ?? []
-            for model in files where model.pathExtension == "onnx" && !model.hasDirectoryPath {
-                let id = model.deletingPathExtension().lastPathComponent
-                let config = model.appendingPathExtension("json")
-                guard voices[id] == nil, let data = try? Data(contentsOf: config) else { continue }
-                let metadata = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
-                let audio = metadata["audio"] as? [String: Any]
-                let espeak = metadata["espeak"] as? [String: Any]
-                let language = metadata["language"] as? [String: Any]
-                let parts = id.split(separator: "-")
-                let name = parts.dropFirst().dropLast().joined(separator: " ")
-                let dataset = metadata["dataset"] as? String ?? name
-                let friendlyName = [dataset.lowercased(), name.lowercased()].contains("ljspeech")
-                    ? "LJ Speech" : (name.isEmpty ? (dataset.isEmpty ? id : dataset) : name).capitalized
-                let quality = parts.count >= 3 ? String(parts.last ?? "") : ""
-                let rate = (audio?["sample_rate"] as? NSNumber)?.doubleValue ?? 22_050
-                voices[id] = TTSVoice(
-                    id: id, displayName: quality.isEmpty ? friendlyName : "\(friendlyName) (\(quality.capitalized))",
-                    engineID: "piper", language: language?["code"] as? String ?? espeak?["voice"] as? String ?? String(parts.first ?? ""),
-                    quality: quality, sampleRate: rate.isFinite && rate > 0 ? rate : 22_050,
-                    modelPath: model, configPath: config, licenseSummary: Self.license(for: model, dataset: dataset, name: name)
-                )
-            }
+            return items.map { ($0, false) }
+        }
+        if modelsOverride == nil || includeLinkedModelsWhenOverridden {
+            candidates += (linkedModelURLsProvider?() ?? []).map { ($0, true) }
+        }
+        var voices: [String: TTSVoice] = [:]
+        for (model, isLinked) in candidates where model.isFileURL && model.pathExtension == "onnx" {
+            let id = model.deletingPathExtension().lastPathComponent
+            let config = model.appendingPathExtension("json")
+            let modelIsValidFile = isLinked
+                ? (!LocalModelImporter.isInsideAppBundle(model) && LocalModelImporter.isRegularFileFollowingSymlink(model))
+                : LocalModelImporter.isRegularFileNoFollow(model)
+            guard voices[id] == nil, modelIsValidFile,
+                  let configData = try? LocalModelImporter.readBoundedRegularFile(
+                      at: config, maxBytes: LocalModelImporter.maxConfigBytes, allowSymlink: isLinked
+                  ),
+                  let metadata = try? JSONSerialization.jsonObject(with: configData) as? [String: Any],
+                  let validated = try? LocalModelImporter.validateConfigData(configData) else { continue }
+            let espeak = metadata["espeak"] as? [String: Any]
+            let language = metadata["language"] as? [String: Any]
+            let parts = id.split(separator: "-")
+            let name = parts.dropFirst().dropLast().joined(separator: " ")
+            let dataset = metadata["dataset"] as? String ?? name
+            let friendlyName = [dataset.lowercased(), name.lowercased()].contains("ljspeech")
+                ? "LJ Speech" : (name.isEmpty ? (dataset.isEmpty ? id : dataset) : name).capitalized
+            let quality = parts.count >= 3 ? String(parts.last ?? "") : ""
+            voices[id] = TTSVoice(
+                id: id, displayName: quality.isEmpty ? friendlyName : "\(friendlyName) (\(quality.capitalized))",
+                engineID: "piper", language: language?["code"] as? String ?? espeak?["voice"] as? String ?? String(parts.first ?? ""),
+                quality: quality, sampleRate: validated.sampleRate,
+                modelPath: model, configPath: config, licenseSummary: Self.license(for: model, dataset: dataset, name: name)
+            )
         }
         return voices.values.sorted {
             let preferred = "en_US-ljspeech-medium"
@@ -74,7 +119,9 @@ public final class PiperEngine: TTSEngine {
 
     private static func license(for model: URL, dataset: String, name: String) -> String {
         let card = model.deletingPathExtension().appendingPathExtension("MODEL_CARD.md")
-        if let contents = try? String(contentsOf: card, encoding: .utf8) {
+        if let cardData = try? LocalModelImporter.readBoundedRegularFile(
+            at: card, maxBytes: LocalModelImporter.maxModelCardBytes, allowSymlink: true
+        ), let contents = String(data: cardData, encoding: .utf8) {
             for line in contents.split(whereSeparator: \.isNewline) {
                 let entry = line.trimmingCharacters(in: CharacterSet(charactersIn: " *-\t"))
                 if entry.lowercased().hasPrefix("license:") {
@@ -89,11 +136,42 @@ public final class PiperEngine: TTSEngine {
         return "Check MODEL_CARD"
     }
 
-    private static func candidates(environmentKey: String, workspacePath: String, supportPath: String) -> [URL] {
-        var urls: [URL] = []
-        if let value = ProcessInfo.processInfo.environment[environmentKey], !value.isEmpty {
-            urls.append(URL(fileURLWithPath: NSString(string: value).expandingTildeInPath))
+    private func modelDirectories() -> [URL] {
+        if let modelsOverride {
+            return modelsOverride.filter { !LocalModelImporter.isInsideAppBundle($0) }
         }
+        if ProcessInfo.processInfo.environment["LOCAL_TTS_EXCLUSIVE_MODELS_DIR"] == "1",
+           let envDir = Self.environmentURL("LOCAL_TTS_MODELS_DIR") {
+            return LocalModelImporter.isInsideAppBundle(envDir) ? [] : [envDir]
+        }
+        var directories = [Self.environmentURL("LOCAL_TTS_MODELS_DIR"), customModelsDirectoryProvider?(),
+                           Self.defaultManagedModelsDirectory()].compactMap { $0 }
+        if includeDevWorkspaceFallback, ProcessInfo.processInfo.environment["LOCAL_TTS_NO_WORKSPACE_MODELS"] != "1" {
+            let resources = Bundle.main.resourceURL?.resolvingSymlinksInPath().path
+            directories += Self.workspaceCandidates("models/piper").filter { candidate in
+                guard let resources else { return true }
+                let path = candidate.resolvingSymlinksInPath().path
+                return path != resources && !path.hasPrefix(resources + "/")
+            }
+        }
+        var seen = Set<URL>()
+        return directories.filter {
+            !LocalModelImporter.isInsideAppBundle($0) && seen.insert($0.standardizedFileURL).inserted
+        }
+    }
+
+    private static var supportDirectory: URL {
+        FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Application Support/LocalTTS", isDirectory: true)
+    }
+
+    private static func environmentURL(_ key: String) -> URL? {
+        guard let value = ProcessInfo.processInfo.environment[key], !value.isEmpty else { return nil }
+        return URL(fileURLWithPath: NSString(string: value).expandingTildeInPath)
+    }
+
+    private static func workspaceCandidates(_ workspacePath: String) -> [URL] {
+        var urls: [URL] = []
         if let value = Bundle.main.object(forInfoDictionaryKey: "LocalTTSWorkspacePath") as? String, !value.isEmpty {
             urls.append(URL(fileURLWithPath: value, isDirectory: true).appendingPathComponent(workspacePath))
         }
@@ -106,8 +184,6 @@ public final class PiperEngine: TTSEngine {
                 directory = parent
             }
         }
-        urls.append(FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/LocalTTS").appendingPathComponent(supportPath))
         return urls
     }
 
@@ -144,13 +220,11 @@ public final class PiperEngine: TTSEngine {
                 continuation.finish(throwing: TTSEngineError.emptyInput)
                 return
             }
-            // Piper can fetch extra resources when it initializes some phonemizers.
-            guard let data = try? Data(contentsOf: request.voice.configPath),
-                  let config = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
-                  ["espeak", "text"].contains(config["phoneme_type"] as? String ?? "espeak") else {
-                continuation.finish(throwing: TTSEngineError.engineUnavailable(
-                    "This voice needs a readable configuration and an offline eSpeak or text phonemizer."
-                ))
+            let sampleRate: Double
+            do {
+                sampleRate = try Self.validateVoiceConfig(at: request.voice.configPath).sampleRate
+            } catch {
+                continuation.finish(throwing: error)
                 return
             }
 
@@ -164,7 +238,7 @@ public final class PiperEngine: TTSEngine {
                     run.finished.leave()
                     self.activeRuns.withLock { $0.removeAll { $0 === run } }
                 }
-                run.synthesize(request, text: text, executable: executable,
+                run.synthesize(request, text: text, sampleRate: sampleRate, executable: executable,
                                onProcessStarted: onProcessStarted, continuation: continuation)
             }
         }
@@ -210,7 +284,7 @@ private final class PiperRun: Sendable {
     }
 
     func synthesize(
-        _ request: SynthesisRequest, text: String, executable: URL,
+        _ request: SynthesisRequest, text: String, sampleRate: Double, executable: URL,
         onProcessStarted: (@Sendable (Int32) -> Void)?,
         continuation: AsyncThrowingStream<TTSAudioChunk, Error>.Continuation
     ) {
@@ -259,7 +333,7 @@ private final class PiperRun: Sendable {
                 }
             }
             onProcessStarted?(pid)
-            let format = AudioStreamFormat(sampleRate: request.voice.sampleRate, channels: 1)
+            let format = AudioStreamFormat(sampleRate: sampleRate, channels: 1)
             let output = stdout.fileHandleForReading
             var buffered = Data()
             var targetSize = 2048
