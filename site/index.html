@@ -187,7 +187,7 @@ local-tts-cli status clear</pre>
       <div class="sec-head">
         <p class="sec-eyebrow">Native AppKit</p>
         <h2>Crisp, zero-bloat macOS interface</h2>
-        <p>Click any tab to inspect real native captures of the main window, curated offline catalog, Hugging Face inspector, and agent inbox settings. Click the preview to zoom.</p>
+        <p>Real macOS captures of the app. Switch tabs to explore each screen, or click any screenshot to zoom.</p>
       </div>
 
       <div class="showcase glass">
@@ -200,9 +200,12 @@ local-tts-cli status clear</pre>
         <div class="shot-frame" id="shot-frame" role="button" tabindex="0" aria-label="Open screenshot full size">
           <img id="shot-image" src="assets/ui-overview.jpg" alt="Local TTS main macOS window speaking a Skydive Blender render update at 1.25x speed with active reading-position highlight" width="1440" height="900">
         </div>
-        <div class="shot-caption">
-          <span id="shot-caption-text">Main Window — Skydive pastes or types a quick update, plays over AirPods Pro, highlights the spoken sentence, and adjusts speed live.</span>
-          <span class="metric-sub">1440×900 · Native Dark Mode</span>
+        <div class="shot-details" aria-live="polite">
+          <div class="shot-details-head">
+            <h3 id="shot-title">Paste, play, and keep working</h3>
+            <span class="shot-hint">Click image to zoom</span>
+          </div>
+          <p id="shot-caption-text">Paste or type text, press Play, and adjust speed live while the spoken sentence stays highlighted. Audio keeps playing in your earbuds when you switch back to another app.</p>
         </div>
       </div>
     </section>

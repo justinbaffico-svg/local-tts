@@ -54,27 +54,32 @@
     {
       src: 'assets/ui-overview.jpg',
       alt: 'Local TTS main macOS window speaking a Skydive Blender render update at 1.25x speed with active reading-position highlight',
-      caption: 'Main Window — Skydive pastes or types a quick update, plays over AirPods Pro, highlights the spoken sentence, and adjusts speed live.',
+      title: 'Paste, play, and keep working',
+      caption: 'Paste or type text, press Play, and adjust speed live while the spoken sentence stays highlighted. Audio keeps playing in your earbuds when you switch back to another app.',
     },
     {
       src: 'assets/ui-voices.jpg',
       alt: 'Voices and Models window showing the offline curated catalog with licenses, fine-tune lineage, and Source Page buttons',
-      caption: 'Curated Voices — Offline catalog of 10 English Piper voices with verified licenses, dataset lineage, exact byte sizes, and Source Page links.',
+      title: 'Choose a voice with clear licensing',
+      caption: 'Browse 10 offline-listed English Piper voices with plain-English license notes and file sizes. Nothing downloads until you review and approve it.',
     },
     {
       src: 'assets/ui-huggingface.jpg',
       alt: 'Hugging Face Link tab showing pre-populated common Piper voice presets, browse/search buttons, and an inspected pinned commit result',
-      caption: 'Hugging Face Link — Pick a pre-populated preset or browse Hugging Face, inspect metadata with zero code execution, and review warnings before downloading.',
+      title: 'Import more Piper voices from Hugging Face',
+      caption: 'Pick a built-in preset or paste any Hugging Face voice link to check compatibility, license, and size before downloading — without fetching model files first.',
     },
     {
       src: 'assets/ui-agent-settings.jpg',
       alt: 'Settings window showing Playback Defaults, External Model Storage outside the app bundle, and the opt-in kernel-watched Background Inbox listener',
-      caption: 'Settings — External model storage outside LocalTTS.app, opt-in local kqueue inbox (off by default, zero OCR), and explicit thinking-status bloop controls.',
+      title: 'Let agents speak without switching apps',
+      caption: 'Keep voice models outside the app, enable the optional local agent inbox for hands-free updates, and control the optional thinking chime.',
     },
   ];
 
   const shotTabs = Array.from(document.querySelectorAll('.shot-tab'));
   const shotImg = document.getElementById('shot-image');
+  const shotTitle = document.getElementById('shot-title');
   const shotCaption = document.getElementById('shot-caption-text');
   const shotFrame = document.getElementById('shot-frame');
   const lightbox = document.getElementById('lightbox');
@@ -89,16 +94,26 @@
       shotTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
       shotImg.src = item.src;
       shotImg.alt = item.alt;
+      if (shotTitle) shotTitle.textContent = item.title;
       shotCaption.textContent = item.caption;
     });
   });
 
+  function openLightbox() {
+    if (!lightbox || !lightboxImg || !shotImg) return;
+    lightboxImg.src = shotImg.src;
+    lightboxImg.alt = shotImg.alt;
+    lightbox.hidden = false;
+    lightboxClose?.focus();
+  }
+
   if (shotFrame && lightbox && lightboxImg) {
-    shotFrame.addEventListener('click', () => {
-      lightboxImg.src = shotImg.src;
-      lightboxImg.alt = shotImg.alt;
-      lightbox.hidden = false;
-      lightboxClose?.focus();
+    shotFrame.addEventListener('click', openLightbox);
+    shotFrame.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openLightbox();
+      }
     });
   }
 

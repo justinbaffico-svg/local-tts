@@ -135,6 +135,7 @@ a {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -625,22 +626,57 @@ html[data-theme="light"] pre.code {
   border: 1px solid var(--border);
   background: #0a0e1a;
   cursor: zoom-in;
+  display: grid;
+  place-items: center;
 }
 
 .shot-frame img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
-.shot-caption {
-  margin: 12px 4px 2px;
-  font-size: 0.9rem;
-  color: var(--text-muted);
+.shot-details {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--glass-soft);
+  border: 1px solid var(--border);
+}
+
+.shot-details-head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  align-items: center;
+  flex-wrap: wrap;
+}
+
+.shot-details h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.shot-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+}
+
+.shot-details p {
+  margin: 8px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 72ch;
 }
 
 /* Voices & HF grid */
@@ -808,11 +844,17 @@ html[data-theme="light"] pre.code {
 }
 
 .lightbox-inner {
-  width: min(1180px, 100%);
+  width: fit-content;
+  max-width: min(1180px, 100%);
   position: relative;
 }
 
 .lightbox-inner img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 86vh;
+  object-fit: contain;
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
@@ -864,5 +906,8 @@ html[data-theme="light"] pre.code {
   }
   .step {
     grid-template-columns: 1fr;
+  }
+  .shot-details {
+    padding: 14px 16px;
   }
 }
